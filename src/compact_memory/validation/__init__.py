@@ -30,12 +30,18 @@ try:  # embedding dependencies may be missing
     from .embedding_metrics import (
         EmbeddingSimilarityMetric,
         MultiEmbeddingSimilarityMetric,
+        MultiModelEmbeddingSimilarityMetric,
     )
 except Exception:  # pragma: no cover - optional dependency may be missing
     EmbeddingSimilarityMetric = None  # type: ignore
     MultiEmbeddingSimilarityMetric = None  # type: ignore
+    MultiModelEmbeddingSimilarityMetric = None  # type: ignore
 else:
-    __all__ += ["EmbeddingSimilarityMetric", "MultiEmbeddingSimilarityMetric"]
+    __all__ += [
+        "EmbeddingSimilarityMetric",
+        "MultiEmbeddingSimilarityMetric",
+        "MultiModelEmbeddingSimilarityMetric",
+    ]
 
 
 try:

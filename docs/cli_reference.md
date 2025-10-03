@@ -168,12 +168,15 @@ Available validation metric IDs:
 - compression_ratio
 - embedding_similarity
 - embedding_similarity_multi
+- multi_model_embedding_similarity
 - llm_judge
 ```
 
-`embedding_similarity_multi` accepts `model_names` and `max_tokens` in
-`--metric-params`. It reports token counts and per-model similarity scores and
-skips pairs whose token count exceeds the limit.
+`multi_model_embedding_similarity` accepts a list of encoder names (either via
+`--embedding-model` or `model_names` in `--metric-params`). It reports the
+compressed-text token count and cosine similarity for each model and skips any
+model whose tokenized input would exceed its maximum context length. The legacy
+`embedding_similarity_multi` metric remains available for backward compatibility.
 
 #### `compact-memory dev list-engines` (also `list-strategies`)
 
@@ -229,7 +232,7 @@ raises a clear `RuntimeError`.
 #### `compact-memory dev evaluate-engines`
 
 Runs multiple compression engines on the same input text and reports the
-`compression_ratio` and `embedding_similarity_multi` metrics for each one.
+`compression_ratio` and `multi_model_embedding_similarity` metrics for each one.
 
 *   **Options:**
     *   `--text TEXT`: Raw text to compress, or `-` to read from stdin.

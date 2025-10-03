@@ -1,15 +1,15 @@
-from __future__ import annotations
-
 """Embedding-based validation metrics."""
 
-from typing import Any, Dict, Optional, Sequence, List
+from __future__ import annotations
 
-import numpy as np
+from typing import Any, Dict, List, Optional, Sequence
+
 import logging
 
-from .. import token_utils
+import numpy as np
 
 from .. import embedding_pipeline as ep
+from .. import token_utils
 from .metrics_abc import ValidationMetric
 from .registry import register_validation_metric
 
@@ -125,8 +125,6 @@ register_validation_metric(
     MultiEmbeddingSimilarityMetric.metric_id, MultiEmbeddingSimilarityMetric
 )
 
-__all__ = ["EmbeddingSimilarityMetric", "MultiEmbeddingSimilarityMetric"]
-
 
 class MultiModelEmbeddingSimilarityMetric(ValidationMetric):
     """Compare text similarity across multiple embedding models."""
@@ -182,6 +180,11 @@ class MultiModelEmbeddingSimilarityMetric(ValidationMetric):
         if not text_a or not text_b:
             return {"embedding_similarity": {}}
 
+        embed_kwargs: Dict[str, Any] = {}
+        for key in ["device", "batch_size", "preprocess_fn"]:
+            if key in self.config_params:
+                embed_kwargs[key] = self.config_params[key]
+
         results: Dict[str, Dict[str, float]] = {}
         for name in self.model_names:
             try:
@@ -201,15 +204,35 @@ class MultiModelEmbeddingSimilarityMetric(ValidationMetric):
                     continue
 
             try:
-                vecs = ep.embed_text([text_a, text_b], model_name=name)
+                vecs = ep.embed_text([text_a, text_b], model_name=name, **embed_kwargs)
                 similarity = float(np.dot(vecs[0], vecs[1]))
             except Exception as exc:  # pragma: no cover - embedding failure
                 logging.warning("Embedding failed for %s: %s", name, exc)
-                similarity = 0.0
-            token_count_b = token_utils.token_count(tokenizer, text_b)
+                continue
+
+            try:
+                token_count_b = token_utils.token_count(tokenizer, text_b)
+            except Exception as exc:  # pragma: no cover - tokenization failure
+                logging.warning(
+                    "Token counting failed for %s on compressed text: %s", name, exc
+                )
+                continue
             results[name] = {
                 "token_count": token_count_b,
                 "similarity": similarity,
             }
 
         return {"embedding_similarity": results}
+
+
+register_validation_metric(
+    MultiModelEmbeddingSimilarityMetric.metric_id,
+    MultiModelEmbeddingSimilarityMetric,
+)
+
+
+__all__ = [
+    "EmbeddingSimilarityMetric",
+    "MultiEmbeddingSimilarityMetric",
+    "MultiModelEmbeddingSimilarityMetric",
+]

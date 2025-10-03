@@ -1,26 +1,56 @@
 {
   "first_last": {
     "compression_ratio": 0.0004246359631274439,
-    "embedding_similarity": 0.8119540214538574
+    "embedding_similarity": {
+      "sentence-transformers/all-MiniLM-L6-v2": {
+        "similarity": 0.8119540214538574,
+        "token_count": 0
+      }
+    }
   },
   "neocortex_transfer": {
     "compression_ratio": 4.482268499678574e-05,
-    "embedding_similarity": 0.7721858620643616
+    "embedding_similarity": {
+      "sentence-transformers/all-MiniLM-L6-v2": {
+        "similarity": 0.7721858620643616,
+        "token_count": 0
+      }
+    }
   },
   "none": {
     "compression_ratio": 1.0,
-    "embedding_similarity": 1.0
+    "embedding_similarity": {
+      "sentence-transformers/all-MiniLM-L6-v2": {
+        "similarity": 1.0,
+        "token_count": 0
+      }
+    }
   },
   "pipeline": {
     "compression_ratio": 0.0004246359631274439,
-    "embedding_similarity": 0.8119540214538574
+    "embedding_similarity": {
+      "sentence-transformers/all-MiniLM-L6-v2": {
+        "similarity": 0.8119540214538574,
+        "token_count": 0
+      }
+    }
   },
   "read_agent_gist": {
     "compression_ratio": 0.000738394758104944,
-    "embedding_similarity": 0.7977615594863892
+    "embedding_similarity": {
+      "sentence-transformers/all-MiniLM-L6-v2": {
+        "similarity": 0.7977615594863892,
+        "token_count": 0
+      }
+    }
   },
   "stopword_pruner": {
     "compression_ratio": 0.3741935483870968,
-    "embedding_similarity": 0.667144238948822
+    "embedding_similarity": {
+      "sentence-transformers/all-MiniLM-L6-v2": {
+        "similarity": 0.667144238948822,
+        "token_count": 0
+      }
+    }
   }
 }

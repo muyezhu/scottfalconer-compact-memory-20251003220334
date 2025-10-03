@@ -15,9 +15,6 @@ from compact_memory.validation.registry import (
     list_validation_metrics,
     get_validation_metric_class,
 )
-from compact_memory.validation.embedding_metrics import (
-    MultiModelEmbeddingSimilarityMetric,
-)
 from compact_memory.engines.registry import (
     available_engines as cm_available_engines,  # Renamed to avoid conflict
     all_engine_metadata as cm_all_engine_metadata,  # Renamed
@@ -237,18 +234,15 @@ def evaluate_compression_command(  # Renamed
                 )
                 raise typer.Exit(code=1)
 
-    if metric_id == "multi_model_embedding_similarity":
-        MetricCls = MultiModelEmbeddingSimilarityMetric
-    else:
-        try:
-            MetricCls = get_validation_metric_class(metric_id)
-        except KeyError:
-            typer.secho(
-                f"Error: Unknown metric ID '{metric_id}'. Use 'list-metrics' to see available IDs.",
-                err=True,
-                fg=typer.colors.RED,
-            )
-            raise typer.Exit(code=1)
+    try:
+        MetricCls = get_validation_metric_class(metric_id)
+    except KeyError:
+        typer.secho(
+            f"Error: Unknown metric ID '{metric_id}'. Use 'list-metrics' to see available IDs.",
+            err=True,
+            fg=typer.colors.RED,
+        )
+        raise typer.Exit(code=1)
     params = {}
     if metric_params_json:
         try:
@@ -966,7 +960,8 @@ def evaluate_engines_command(
         engine_ids = list(available)
 
     ratio_metric = get_validation_metric_class("compression_ratio")()
-    embed_metric = MultiModelEmbeddingSimilarityMetric(model_names=embedding_models)
+    embed_metric_cls = get_validation_metric_class("multi_model_embedding_similarity")
+    embed_metric = embed_metric_cls(model_names=embedding_models)
 
     results: dict[str, dict[str, float]] = {}
     for eid in engine_ids:

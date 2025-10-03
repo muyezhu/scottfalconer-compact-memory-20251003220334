@@ -18,6 +18,7 @@ def test_list_metrics(tmp_path: Path):
     assert result.exit_code == 0
     assert "compression_ratio" in result.stdout
     assert "embedding_similarity_multi" in result.stdout
+    assert "multi_model_embedding_similarity" in result.stdout
 
 
 def test_evaluate_compression_cli(tmp_path: Path, patch_embedding_model):
