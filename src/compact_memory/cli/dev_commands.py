@@ -237,7 +237,7 @@ def evaluate_compression_command(  # Renamed
                 )
                 raise typer.Exit(code=1)
 
-    if metric_id == "multi_model_embedding_similarity":
+    if metric_id in ("multi_model_embedding_similarity", "embedding_similarity"):
         MetricCls = MultiModelEmbeddingSimilarityMetric
     else:
         try:
@@ -282,7 +282,7 @@ def evaluate_compression_command(  # Renamed
         typer.echo(json.dumps(scores))
     else:
         typer.echo(f"Scores for metric '{metric_id}':")
-        if metric_id == "multi_model_embedding_similarity":
+        if metric_id in ("multi_model_embedding_similarity", "embedding_similarity"):
             data = scores.get("embedding_similarity", {})
             for model_name, vals in data.items():
                 sim = vals.get("similarity")
@@ -968,7 +968,7 @@ def evaluate_engines_command(
     ratio_metric = get_validation_metric_class("compression_ratio")()
     embed_metric = MultiModelEmbeddingSimilarityMetric(model_names=embedding_models)
 
-    results: dict[str, dict[str, float]] = {}
+    results: dict[str, dict[str, Any]] = {}
     for eid in engine_ids:
         EngineCls = get_compression_engine(eid)
         if eid == "pipeline":

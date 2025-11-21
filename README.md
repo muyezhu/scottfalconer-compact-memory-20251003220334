@@ -176,6 +176,7 @@ For contributors or those looking to build custom solutions on top of Compact Me
 - Pluggable memory compression engines.
  - Pluggable CompressionEngines.
 - Pluggable embedding backends: random (default), OpenAI, or local sentence transformers.
+- **Multi-encoder embedding similarity evaluation**: Evaluate compression quality using multiple embedding models simultaneously for robust, unbiased semantic similarity measurement.
 - Chunks rendered using a canonical **WHO/WHAT/WHEN/WHERE/WHY** template before embedding.
 - Runs smoothly in Colab; a notebook-based GUI is planned.
 - Python API for decoding and summarizing prototypes.

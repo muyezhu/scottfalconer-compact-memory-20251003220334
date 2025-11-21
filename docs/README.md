@@ -27,6 +27,8 @@ Below is a list of documents in this directory, along with a brief description o
         *   **Audience:** Contributors preparing reusable compression engines.
     *   **[`DEVELOPING_VALIDATION_METRICS.md`](./DEVELOPING_VALIDATION_METRICS.md)**: Offers guidance on creating custom `ValidationMetric` classes to evaluate the performance of compression engines.
         *   **Audience:** Developers and researchers looking to implement new ways of measuring memory effectiveness.
+    *   **[`MULTI_ENCODER_EVALUATION.md`](./MULTI_ENCODER_EVALUATION.md)**: Comprehensive guide to using multiple embedding models for robust semantic similarity evaluation.
+        *   **Audience:** Researchers and developers requiring unbiased, multi-perspective compression quality assessment.
     *   **[`STORAGE_FORMAT.md`](./STORAGE_FORMAT.md)**: Describes an example on-disk format previously used for Compact Memory.
         *   **Audience:** Developers needing to understand or interact with the persistence layer.
 

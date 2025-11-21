@@ -1,0 +1,66 @@
+# Multi-Encoder Embedding Similarity Configuration
+# This configuration file demonstrates how to use multiple embedding models
+# for robust semantic similarity evaluation in Compact Memory
+
+# List of embedding models to use for similarity measurement
+embedding_models:
+  # Small, fast models for quick evaluation
+  - "sentence-transformers/all-MiniLM-L6-v2"  # 384-dim, fast, general-purpose
+  - "sentence-transformers/all-MiniLM-L12-v2" # 384-dim, slightly better quality
+  
+  # Medium-sized models for better quality
+  - "sentence-transformers/all-mpnet-base-v2" # 768-dim, high quality
+  - "sentence-transformers/all-distilroberta-v1" # 768-dim, robust to noise
+  
+  # Specialized models
+  - "sentence-transformers/multi-qa-mpnet-base-dot-v1" # Optimized for Q&A
+  
+  # OpenAI models (requires API key)
+  # - "openai/text-embedding-ada-002"  # 1536-dim, high quality
+  # - "openai/text-embedding-3-small"  # Newer, smaller model
+  # - "openai/text-embedding-3-large"  # Newer, larger model
+
+# Evaluation settings
+evaluation:
+  # Skip models that fail instead of stopping the entire evaluation
+  skip_on_error: true
+  
+  # Device to use for embedding computation (cpu, cuda, mps)
+  device: "cpu"
+  
+  # Batch size for embedding computation
+  batch_size: 32
+  
+  # Maximum token limit for input texts (models with lower limits will be skipped)
+  max_tokens: 8192
+
+# Model-specific configurations (optional)
+model_configs:
+  "sentence-transformers/all-MiniLM-L6-v2":
+    max_sequence_length: 512
+    
+  "sentence-transformers/all-mpnet-base-v2":
+    max_sequence_length: 512
+    
+  "openai/text-embedding-ada-002":
+    max_sequence_length: 8192
+    # API settings (can also be set via environment variables)
+    # api_key_env: "OPENAI_API_KEY"
+    # base_url_env: "OPENAI_BASE_URL"
+
+# Output format settings
+output:
+  # Include token counts for each model
+  include_token_counts: true
+  
+  # Include similarity scores
+  include_similarity_scores: true
+  
+  # Include skipped models with reasons
+  include_skipped_models: true
+  
+  # Sort models by similarity score
+  sort_by_similarity: true
+  
+  # Format for displaying results
+  format: "json"  # Options: json, table, summary
